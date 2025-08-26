@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYGNUS ESPORTS</title>
+  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* Fade-in effect for main sections */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(.4,1.2,.4,1), transform 0.8s cubic-bezier(.4,1.2,.4,1);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+    /* Card hover scaling for match/news cards */
+    .match-card, .news-card {
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s, background 0.25s;
+    }
+    .match-card:hover, .news-card:hover {
+      box-shadow: 0 6px 32px #00ffe799, 0 2px 12px #0006;
+      transform: translateY(-4px) scale(1.035);
+      background: #e6faff;
+    }
+    /* Ripple effect for nav and menu */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      background: rgba(0,255,231,0.3);
+      pointer-events: none;
+      z-index: 9999;
+      width: 80px;
+      height: 80px;
+      opacity: 0.7;
+    }
+    @keyframes ripple {
+      to {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+    .bottom-nav a, .menu-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    /* Menu button active effect */
+    .menu-btn.active {
+      color: #fff;
+      text-shadow: 0 0 8px #00ffe7, 0 0 16px #00ffe7;
+      transform: scale(1.08) rotate(-2deg);
+      transition: color 0.2s, text-shadow 0.2s, transform 0.2s;
+    }
+    /* Pointer cursor for clickable elements */
+    .side-menu a, .bottom-nav a, .menu-btn { cursor: pointer !important; }
+    /* Section fade-in delay for a staggered effect */
+    .fade-in.delay-1 { transition-delay: 0.2s; }
+    .fade-in.delay-2 { transition-delay: 0.4s; }
+    .fade-in.delay-3 { transition-delay: 0.6s; }
+    .fade-in.delay-4 { transition-delay: 0.8s; }
+    .fade-in.delay-5 { transition-delay: 1s; }
+    @media (min-width: 1025px) {
+      body {
+        cursor: pointer;
+        background: #000 !important;
+      }
+      .front-image-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 36px auto 0 auto;
+        max-width: 700px;
+      }
+      .front-image-container img {
+        width: 100%;
+        max-width: 520px;
+        border-radius: 18px;
+        box-shadow: 0 8px 40px #000a;
+        margin-bottom: 24px;
+      }
+      .front-image-text {
+        color: #fff;
+        font-size: 1.25rem;
+        text-align: center;
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
+        line-height: 1.5;
+        background: rgba(0,0,0,0.7);
+        padding: 18px 24px;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px #0006;
+      }
+    }
+    /* Hide bottom nav on desktop */
+    @media (min-width: 1025px) {
+      .bottom-nav {
+        display: none !important;
+      }
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    body {
+      cursor: pointer;
+      background: #0a0a0a;
+      color: #fff;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      box-sizing: border-box;
+      padding-bottom: 60px; /* Reserve space for bottom nav */
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, h4, h5, h6, .header, .desktop-schedule-title {
+      font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif !important;
+      letter-spacing: 1px;
+    }
+    /* Exclude points table and match card from Verdana override */
+    .table-container, .table-container *,
+    .match-card, .match-card *,
+    .desktop-schedule-iframe .match-card, .desktop-schedule-iframe .match-card * {
+      font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif !important;
+    }
+    .header {
+      text-align: center;
+      padding: 32px 0 18px 0;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #00ffe7;
+      background: #111;
+      box-shadow: 0 2px 12px #00ffe71a;
+    }
+    /* Side menu */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: #181a20;
+      box-shadow: 2px 0 16px #0008;
+      padding-top: 80px;
+      z-index: 100;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(.4,1.2,.4,1);
+    }
+    .side-menu.open {
+      transform: translateX(0);
+    }
+    .side-menu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .side-menu li {
+      margin: 0;
+      padding: 0;
+    }
+    .side-menu a {
+      display: block;
+      padding: 18px 32px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      border-bottom: 1px solid #222;
+      transition: background 0.2s, color 0.2s;
+    }
+    .side-menu a:hover {
+      background: #00ffe7;
+      color: #181a20;
+    }
+    .menu-btn {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: none;
+      border: none;
+      color: #00ffe7;
+      font-size: 2.2rem;
+      cursor: pointer;
+      z-index: 200;
+      transition: color 0.2s;
+    }
+    .menu-btn:hover {
+      color: #fff;
+    }
+    .main-content {
+      flex: 1;
+      padding: 32px 16px 100px 16px; /* Increased bottom padding to prevent overlap with nav */
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding-bottom: 120px !important; /* Extra space for bottom nav on mobile */
+    }
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100vw;
+      background: #181a20;
+      box-shadow: 0 -2px 16px #000a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0;
+      z-index: 99999;
+      height: 60px;
+      pointer-events: auto;
+      touch-action: manipulation;
+      visibility: visible;
+      opacity: 1;
+    }
+    .bottom-nav a {
+      flex: 1;
+      text-align: center;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 8px 0 0 0;
+      transition: color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    .bottom-nav a.active, .bottom-nav a:hover {
+      color: #00ffe7;
+    }
+    .bottom-nav .icon {
+      font-size: 1.4em;
+      margin-bottom: 2px;
+    }
+    @media (max-width: 700px) {
+      .header { font-size: 1.4rem; padding: 22px 0 10px 0; }
+      .main-content { padding: 18px 6px 80px 6px; }
+      .side-menu { width: 170px; padding-top: 60px; }
+      .side-menu a { font-size: 1rem; padding: 14px 18px; }
+      .menu-btn { font-size: 1.6rem; top: 14px; left: 14px; }
+      .bottom-nav { height: 54px; }
+      .bottom-nav .icon { font-size: 1.1em; }
+    }
+    .desktop-match-cards { display: none; }
+    @media (min-width: 1025px) {
+      .main-content, .front-image-container { display: none !important; }
+      .desktop-match-cards {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 420px;
+        min-height: 100vh;
+        background: #0a0a0a;
+        padding: 36px 18px 36px 36px;
+        overflow-y: auto;
+        z-index: 10;
+      }
+      .desktop-match-cards .schedule-list {
+        gap: 28px;
+      }
+      .desktop-match-cards .match-card {
+        background: #fff;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px #0003;
+        padding: 18px 14px 14px 14px;
+        color: #111;
+        font-size: 1.05rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        border-left: 6px solid #00ffe7;
+        transition: box-shadow 0.2s, border-color 0.2s;
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      }
+
+      @media (min-width: 1025px) {
+        .desktop-match-cards .match-card {
+          cursor: pointer;
+          transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+        }
+        .desktop-match-cards .match-card:hover {
+          box-shadow: 0 4px 24px #00ffe799, 0 2px 12px #0006;
+          border-color: #00bfff;
+          transform: translateY(-2px) scale(1.025);
+          background: #e6faff;
+        }
+      }
+      }
+      .desktop-match-cards .match-header {
+        font-weight: 700;
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+        color: #00ffe7;
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      }
+      .desktop-match-cards .match-teams {
+        font-size: 1.08rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #111;
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      }
+      .desktop-match-cards .match-details {
+        font-size: 0.98rem;
+        margin-bottom: 6px;
+        color: #333;
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      }
+      .desktop-match-cards .match-status {
+        font-size: 0.98rem;
+        font-weight: 600;
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      }
+      .desktop-match-cards .match-status span {
+        padding: 2px 10px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      .desktop-match-cards .status-win .match-status span {
+        background: #0f0; color: #111;
+      }
+      .desktop-match-cards .status-lose .match-status span {
+        background: #ff0033; color: #fff;
+      }
+      .desktop-match-cards .status-ongoing .match-status span {
+        background: #ffe066; color: #181a20;
+        animation: blink 1s infinite alternate;
+      }
+      .desktop-match-cards .status-upcoming .match-status span {
+        background: #00ffe7; color: #181a20;
+      }
+      @keyframes blink {
+        0% { opacity: 1; }
+        100% { opacity: 0.6; }
+      }
+
+      /* Desktop match card hover effect for PC */
+      @media (min-width: 1025px) {
+        .desktop-match-cards .match-card {
+          cursor: pointer;
+          transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+        }
+        .desktop-match-cards .match-card:hover {
+          box-shadow: 0 4px 24px #00ffe799, 0 2px 12px #0006;
+          border-color: #00bfff;
+          transform: translateY(-2px) scale(1.025);
+          background: #e6faff;
+        }
+      }
+    /* Desktop-only schedule section with scrollable match cards */
+    .desktop-schedule-iframe { display: none; }
+    @media (min-width: 1025px) {
+      .main-content, .front-image-container, .desktop-match-cards { display: none !important; }
+      .desktop-schedule-iframe {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 370px;
+        height: 92vh;
+        background: #0a0a0a;
+        border-radius: 18px;
+        box-shadow: 0 4px 32px #000a;
+        margin: 36px 0 0 36px;
+        z-index: 10;
+        border: 2px solid #222;
+        overflow: hidden;
+      }
+      .desktop-schedule-title {
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+        color: #00ffe7;
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-align: center;
+        padding: 18px 0 8px 0;
+        background: #111;
+        border-bottom: 1px solid #222;
+        letter-spacing: 1px;
+      }
+      .desktop-schedule-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 10px 18px 10px;
+      }
+      .desktop-schedule-iframe .schedule-list {
+        gap: 32px;
+      }
+      .desktop-schedule-iframe .match-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #0002;
+        padding: 10px 8px 8px 8px;
+        color: #111;
+        font-size: 0.92rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        border-left: 4px solid #00ffe7;
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+        margin-bottom: 32px;
+      }
+      .desktop-schedule-iframe .match-header {
+        font-weight: 700;
+        font-size: 1.02rem;
+        margin-bottom: 2px;
+        color: #00ffe7;
+      }
+      .desktop-schedule-iframe .match-teams {
+        font-size: 0.98rem;
+        font-weight: 700;
+        margin-bottom: 2px;
+        color: #111;
+      }
+      .desktop-schedule-iframe .match-details {
+        font-size: 0.92rem;
+        margin-bottom: 4px;
+        color: #333;
+      }
+      .desktop-schedule-iframe .match-status {
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+      .desktop-schedule-iframe .match-status span {
+        padding: 2px 8px;
+        border-radius: 7px;
+        font-weight: 700;
+      }
+      .desktop-schedule-iframe .status-win .match-status span {
+        background: #0f0; color: #111;
+      }
+      .desktop-schedule-iframe .status-lose .match-status span {
+        background: #ff0033; color: #fff;
+      }
+      .desktop-schedule-iframe .status-ongoing .match-status span {
+        background: #ffe066; color: #181a20;
+        animation: blink 1s infinite alternate;
+      }
+      .desktop-schedule-iframe .status-upcoming .match-status span {
+        background: #00ffe7; color: #181a20;
+      }
+    }
+    /* Desktop-only news section */
+    .desktop-news-iframe { display: none; }
+    @media (min-width: 1025px) {
+      .desktop-news-iframe {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 0;
+        right: 36px;
+        width: 320px;
+        height: 70vh;
+        background: #0a0a0a;
+        border-radius: 18px;
+        box-shadow: 0 4px 32px #000a;
+        margin: 36px 0 0 0;
+        z-index: 10;
+        border: 2px solid #222;
+        overflow: hidden;
+      }
+      .desktop-news-title {
+        font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+        color: #00ffe7;
+        font-size: 1.3rem;
+        font-weight: 700;
+        text-align: center;
+        padding: 14px 0 6px 0;
+        background: #111;
+        border-bottom: 1px solid #222;
+        letter-spacing: 1px;
+      }
+      .desktop-news-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 8px 14px 8px;
+      }
+      .news-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .news-card {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px #0002;
+        padding: 0 0 10px 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-height: 120px;
+        max-width: 100%;
+      }
+      .news-card img {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 10px 10px 0 0;
+        display: block;
+      }
+      .news-text {
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: #181a20;
+        font-size: 0.98rem;
+        padding: 10px 12px 0 12px;
+        line-height: 1.3;
+        text-align: left;
+        flex: 1;
+      }
+    }
+    .site-footer {
+      width: 100vw;
+      background: linear-gradient(90deg, #181a20 60%, #00ffe7 100%);
+      color: #fff;
+      text-align: center;
+      padding: 22px 0 12px 0;
+      font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      box-shadow: 0 -2px 32px #00ffe733, 0 -2px 16px #000a;
+      border-top: 2px solid #00ffe7;
+      position: static;
+      left: unset;
+      bottom: unset;
+      z-index: 10;
+      margin-top: 48px;
+      animation: footerFadeIn 1.2s cubic-bezier(.4,1.2,.4,1);
+    }
+    .footer-social {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 10px;
+    }
+    .footer-icon {
+      color: #00ffe7;
+      text-decoration: none;
+      font-size: 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s, transform 0.2s, text-shadow 0.2s;
+      text-shadow: 0 0 8px #00ffe799;
+      filter: drop-shadow(0 0 6px #00ffe755);
+    }
+    .footer-icon:hover {
+      color: #fff;
+      transform: scale(1.13) rotate(-3deg);
+      text-shadow: 0 0 16px #00ffe7cc, 0 0 8px #fff;
+      filter: drop-shadow(0 0 12px #00ffe7cc);
+    }
+    .footer-label {
+      display: inline !important;
+      font-size: 1.08rem;
+      margin-left: 2px;
+      letter-spacing: 0.04em;
+      font-weight: 600;
+      text-shadow: 0 0 6px #00ffe755;
+    }
+    .footer-rights {
+      font-size: 1.08rem;
+      color: #fff;
+      letter-spacing: 1px;
+      margin-top: 12px;
+      text-shadow: 0 0 8px #00ffe799;
+      font-weight: 700;
+    }
+    @media (max-width: 700px) {
+      .site-footer {
+        padding: 14px 0 8px 0;
+        font-size: 0.98rem;
+        position: static;
+        left: unset;
+        bottom: unset;
+        z-index: 10;
+        margin-top: 28px;
+        background: linear-gradient(90deg, #181a20 80%, #00ffe7 100%);
+      }
+      .footer-social {
+        gap: 12px;
+      }
+      .footer-icon {
+        font-size: 1.18rem;
+        gap: 3px;
+      }
+      .footer-label {
+        font-size: 1em;
+      }
+      .footer-rights {
+        font-size: 0.92rem;
+      }
+    }
+    @keyframes footerFadeIn {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    /* Welcome and About Cygnus sections */
+    .welcome-cygnus-block {
+      color: #fff;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      text-align: center;
+      margin: 32px auto 18px auto;
+      max-width: 700px;
+      background: rgba(24,26,32,0.92);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #00ffe71a;
+      padding: 18px 12px 14px 12px;
+      z-index: 2;
+      position: relative;
+    }
+    .welcome-cygnus-block h2 {
+      color: #00ffe7;
+      font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    .welcome-cygnus-block p {
+      font-size: 1.08rem;
+      margin: 0;
+      line-height: 1.6;
+    }
+    .about-image-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 18px auto 24px auto;
+      max-width: 700px;
+      background: rgba(24,26,32,0.92);
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #00ffe71a;
+      padding: 18px 12px 14px 12px;
+      z-index: 2;
+      position: relative;
+    }
+    .about-main-img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      box-shadow: 0 4px 24px #00ffe733, 0 2px 12px #0006;
+      margin-bottom: 14px;
+      object-fit: cover;
+    }
+    .about-image-text {
+      color: #fff;
+      font-size: 1.05rem;
+      text-align: center;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      margin: 0 auto;
+      max-width: 600px;
+    }
+    @media (max-width: 900px) {
+      .welcome-cygnus-block, .about-image-block {
+        max-width: 98vw;
+        padding: 12px 2vw 10px 2vw;
+      }
+      .about-main-img {
+        max-width: 98vw;
+      }
+    }
+    @media (max-width: 700px) {
+      .welcome-cygnus-block, .about-image-block {
+        margin: 14px 0 10px 0;
+        padding: 8px 1vw 8px 1vw;
+      }
+      .welcome-cygnus-block h2 {
+        font-size: 1.3rem;
+      }
+      .about-image-text {
+        font-size: 0.98rem;
+      }
+    }
+    @media (min-width: 1025px) {
+      .welcome-cygnus-block, .about-image-block {
+        margin-left: 460px !important;
+        margin-right: auto !important;
+        left: 0;
+        right: 0;
+        display: block;
+        max-width: 700px;
+      }
+      .welcome-cygnus-block {
+        margin-top: 48px;
+      }
+      .about-image-block {
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  <nav class="side-menu" id="sideMenu" aria-label="Side menu">
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="schedule_andorid.html">SCHEDULE</a></li>
+  <li><a href="news.html">NEWS</a></li>
+  <li><a href="tournament.html">TOURNAMENT</a></li>
+  <li><a href="stats.html">STATS</a></li>
+  <li><a href="points_table.html">STANDS</a></li>
+  <li><a href="registartion.html">REGISTER</a></li>
+  <li><a href="about_us.html">ABOUT US</a></li>
+  <li><a href="privacy_policy.html">PRIVACY POLICY</a></li>
+    </ul>
+  </nav>
+  <header class="header">CYGNUS ESPORTS</header>
+  <div class="welcome-cygnus-block fade-in delay-1">
+    <h2>Welcome to Cygnus</h2>
+    <p>
+      Step into the future of esports!<br>
+      At Cygnus Esports, we blend technology, music, and competition to create an electrifying tournament experience.<br>
+      Join us as we push the boundaries of gaming and entertainment for players and fans everywhere.
+    </p>
+  </div>
+  <div class="about-image-block fade-in delay-2">
+    <img src="5393979.jpg" alt="Esports Teamwork" class="about-main-img">
+    <div class="about-image-text">
+      Our community is built on teamwork, passion, and the drive to achieve greatness. Whether you're a player or a fan, Cygnus Esports welcomes you to a world where every match is a new story and every victory is celebrated together.
+    </div>
+  </div>
+  <div class="front-image-container fade-in delay-3" style="display:none">
+    <img src="web_ff_background.jpg" alt="Cygnus Esports Main Visual" id="frontImage">
+    <div class="front-image-text" id="frontImageText">
+    </div>
+  </div>
+  <main class="main-content fade-in delay-4">
+    <h2>Welcome to Cygnus Esports 2025</h2>
+    <p>Experience the thrill of competitive gaming. Check schedules, register, and follow the latest news and standings!</p>
+  </main>
+  <!-- Desktop-only match cards from schedule_andorid.html -->
+  <div class="desktop-match-cards">
+    <div class="schedule-list">
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 1</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM ALPHA</div>
+        <div class="match-details">2025-08-01, 18:00 | Place: Arena 1</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <div class="match-card status-win">
+        <div class="match-header">Match 2</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM BETA</div>
+        <div class="match-details">2025-08-02, 19:00 | Place: Arena 2</div>
+        <div class="match-status">Status: <span>Win</span></div>
+      </div>
+      <div class="match-card status-lose">
+        <div class="match-header">Match 3</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM GAMMA</div>
+        <div class="match-details">2025-08-03, 20:00 | Place: Arena 3</div>
+        <div class="match-status">Status: <span>Lose</span></div>
+      </div>
+      <div class="match-card status-ongoing">
+        <div class="match-header">Match 4</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM DELTA</div>
+        <div class="match-details">2025-08-04, 21:00 | Place: Arena 4</div>
+        <div class="match-status">Status: <span>Ongoing</span></div>
+      </div>
+      <!-- Cards 5-10 for demo, repeat up to 50 as needed -->
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 5</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM EPSILON</div>
+        <div class="match-details">2025-08-05, 18:00 | Place: Arena 5</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 6</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM ZETA</div>
+        <div class="match-details">2025-08-06, 19:00 | Place: Arena 6</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 7</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM ETA</div>
+        <div class="match-details">2025-08-07, 20:00 | Place: Arena 7</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 8</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM THETA</div>
+        <div class="match-details">2025-08-08, 18:00 | Place: Arena 8</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 9</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM IOTA</div>
+        <div class="match-details">2025-08-09, 19:00 | Place: Arena 9</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <div class="match-card status-upcoming">
+        <div class="match-header">Match 10</div>
+        <div class="match-teams">CYGNUS ESPORTS VS TEAM KAPPA</div>
+        <div class="match-details">2025-08-10, 20:00 | Place: Arena 10</div>
+        <div class="match-status">Status: <span>Upcoming</span></div>
+      </div>
+      <!-- ...repeat up to 50 cards as needed... -->
+    </div>
+  </div>
+  <!-- Desktop-only schedule section with scrollable match cards -->
+  <div class="desktop-schedule-iframe">
+    <div class="desktop-schedule-title">Schedule</div>
+    <div class="desktop-schedule-scroll">
+      <div class="schedule-list">
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 1</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ALPHA</div>
+          <div class="match-details">2025-08-01, 18:00 | Place: Arena 1</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-win">
+          <div class="match-header">Match 2</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM BETA</div>
+          <div class="match-details">2025-08-02, 19:00 | Place: Arena 2</div>
+          <div class="match-status">Status: <span>Win</span></div>
+        </div>
+        <div class="match-card status-lose">
+          <div class="match-header">Match 3</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM GAMMA</div>
+          <div class="match-details">2025-08-03, 20:00 | Place: Arena 3</div>
+          <div class="match-status">Status: <span>Lose</span></div>
+        </div>
+        <div class="match-card status-ongoing">
+          <div class="match-header">Match 4</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM DELTA</div>
+          <div class="match-details">2025-08-04, 21:00 | Place: Arena 4</div>
+          <div class="match-status">Status: <span>Ongoing</span></div>
+        </div>
+        <!-- Cards 5-50 -->
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 5</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM EPSILON</div>
+          <div class="match-details">2025-08-05, 18:00 | Place: Arena 5</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 6</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ZETA</div>
+          <div class="match-details">2025-08-06, 19:00 | Place: Arena 6</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 7</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ETA</div>
+          <div class="match-details">2025-08-07, 20:00 | Place: Arena 7</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 8</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM THETA</div>
+          <div class="match-details">2025-08-08, 18:00 | Place: Arena 8</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 9</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM IOTA</div>
+          <div class="match-details">2025-08-09, 19:00 | Place: Arena 9</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 10</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM KAPPA</div>
+          <div class="match-details">2025-08-10, 20:00 | Place: Arena 10</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 11</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM LAMBDA</div>
+          <div class="match-details">2025-08-11, 18:00 | Place: Arena 11</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 12</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM MU</div>
+          <div class="match-details">2025-08-12, 19:00 | Place: Arena 12</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 13</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM NU</div>
+          <div class="match-details">2025-08-13, 20:00 | Place: Arena 13</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 14</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM XI</div>
+          <div class="match-details">2025-08-14, 18:00 | Place: Arena 14</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 15</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM PSI</div>
+          <div class="match-details">2025-08-15, 19:00 | Place: Arena 15</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 16</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM OMEGA</div>
+          <div class="match-details">2025-08-16, 20:00 | Place: Arena 16</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 17</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ALPHA</div>
+          <div class="match-details">2025-08-17, 18:00 | Place: Arena 17</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 18</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM BETA</div>
+          <div class="match-details">2025-08-18, 19:00 | Place: Arena 18</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 19</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM GAMMA</div>
+          <div class="match-details">2025-08-19, 20:00 | Place: Arena 19</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 20</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM DELTA</div>
+          <div class="match-details">2025-08-20, 18:00 | Place: Arena 20</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 21</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM EPSILON</div>
+          <div class="match-details">2025-08-21, 19:00 | Place: Arena 21</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 22</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ZETA</div>
+          <div class="match-details">2025-08-22, 20:00 | Place: Arena 22</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 23</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ETA</div>
+          <div class="match-details">2025-08-23, 18:00 | Place: Arena 23</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 24</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM THETA</div>
+          <div class="match-details">2025-08-24, 19:00 | Place: Arena 24</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 25</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM IOTA</div>
+          <div class="match-details">2025-08-25, 20:00 | Place: Arena 25</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 26</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM KAPPA</div>
+          <div class="match-details">2025-08-26, 18:00 | Place: Arena 26</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 27</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM LAMBDA</div>
+          <div class="match-details">2025-08-27, 19:00 | Place: Arena 27</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 28</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM MU</div>
+          <div class="match-details">2025-08-28, 20:00 | Place: Arena 28</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 29</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM NU</div>
+          <div class="match-details">2025-08-29, 18:00 | Place: Arena 29</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 30</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM XI</div>
+          <div class="match-details">2025-08-30, 19:00 | Place: Arena 30</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 31</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM PSI</div>
+          <div class="match-details">2025-08-31, 20:00 | Place: Arena 31</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 32</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM OMEGA</div>
+          <div class="match-details">2025-09-01, 18:00 | Place: Arena 32</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 33</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ALPHA</div>
+          <div class="match-details">2025-09-02, 19:00 | Place: Arena 33</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 34</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM BETA</div>
+          <div class="match-details">2025-09-03, 20:00 | Place: Arena 34</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 35</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM GAMMA</div>
+          <div class="match-details">2025-09-04, 18:00 | Place: Arena 35</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 36</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM DELTA</div>
+          <div class="match-details">2025-09-05, 19:00 | Place: Arena 36</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 37</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM EPSILON</div>
+          <div class="match-details">2025-09-06, 20:00 | Place: Arena 37</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 38</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ZETA</div>
+          <div class="match-details">2025-09-07, 18:00 | Place: Arena 38</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 39</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ETA</div>
+          <div class="match-details">2025-09-08, 19:00 | Place: Arena 39</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 40</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM THETA</div>
+          <div class="match-details">2025-09-09, 20:00 | Place: Arena 40</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 41</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM IOTA</div>
+          <div class="match-details">2025-09-10, 18:00 | Place: Arena 41</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 42</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM KAPPA</div>
+          <div class="match-details">2025-09-11, 19:00 | Place: Arena 42</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 43</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM LAMBDA</div>
+          <div class="match-details">2025-09-12, 20:00 | Place: Arena 43</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 44</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM MU</div>
+          <div class="match-details">2025-09-13, 18:00 | Place: Arena 44</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 45</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM NU</div>
+          <div class="match-details">2025-09-14, 19:00 | Place: Arena 45</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 46</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM XI</div>
+          <div class="match-details">2025-09-15, 20:00 | Place: Arena 46</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 47</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM PSI</div>
+          <div class="match-details">2025-09-16, 18:00 | Place: Arena 47</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 48</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM OMEGA</div>
+          <div class="match-details">2025-09-17, 19:00 | Place: Arena 48</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 49</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM ALPHA</div>
+          <div class="match-details">2025-09-18, 20:00 | Place: Arena 49</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+        <div class="match-card status-upcoming">
+          <div class="match-header">Match 50</div>
+          <div class="match-teams">CYGNUS ESPORTS VS TEAM OMEGA</div>
+          <div class="match-details">2025-09-19, 20:00 | Place: Arena 50</div>
+          <div class="match-status">Status: <span>Upcoming</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Desktop-only news section -->
+  <div class="desktop-news-iframe">
+    <div class="desktop-news-title">News</div>
+    <div class="desktop-news-scroll">
+      <div class="news-list">
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400&q=80" alt="Tournament Announcement">
+          <div class="news-text">Cygnus Esports announces the 2025 Grand Tournament! Register now to compete with the best.</div>
+        </div>
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Team Victory">
+          <div class="news-text">Congratulations to Team Nova for their stunning victory in the Summer Showdown finals!</div>
+        </div>
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="New Partnership">
+          <div class="news-text">We are excited to announce a new partnership with HyperTech for 2025 events.</div>
+        </div>
+        <div class="news-card">
+          <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" alt="Upcoming Event">
+          <div class="news-text">Stay tuned for our upcoming community event with special guests and prizes!</div>
+        </div>
+        <!-- Add more news cards as needed -->
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a href="index.html" class="active"><span class="icon">&#8962;</span>Home</a>
+    <a href="schedule_andorid.html"><span class="icon">&#128197;</span>Schedule</a>
+  <a href="news.html"><span class="icon">&#128240;</span>News</a>
+    <a href="registartion.html"><span class="icon">&#9997;&#65039;</span>Register</a>
+    <a href="points_table.html"><span class="icon">&#127942;</span>Stands</a>
+  </nav>
+  <footer class="site-footer">
+    <div class="footer-social">
+      <a href="https://instagram.com/" target="_blank" aria-label="Instagram" class="footer-icon">
+        <i class="fab fa-instagram"></i>
+        <span class="footer-label">Instagram</span>
+      </a>
+      <a href="https://discord.com/" target="_blank" aria-label="Discord" class="footer-icon">
+        <i class="fab fa-discord"></i>
+        <span class="footer-label">Discord</span>
+      </a>
+      <a href="https://github.com/" target="_blank" aria-label="GitHub" class="footer-icon">
+        <i class="fab fa-github"></i>
+        <span class="footer-label">GitHub</span>
+      </a>
+      <a href="https://youtube.com/" target="_blank" aria-label="YouTube" class="footer-icon">
+        <i class="fab fa-youtube"></i>
+        <span class="footer-label">YouTube</span>
+      </a>
+      <a href="https://telegram.org/" target="_blank" aria-label="Telegram" class="footer-icon">
+        <i class="fab fa-telegram"></i>
+        <span class="footer-label">Telegram</span>
+      </a>
+      <a href="mailto:cygnusesports@gmail.com" target="_blank" aria-label="Gmail" class="footer-icon">
+        <i class="fas fa-envelope"></i>
+        <span class="footer-label">Gmail</span>
+      </a>
+      <a href="https://maps.google.com/?q=Cygnus+Esports" target="_blank" aria-label="Location" class="footer-icon">
+        <i class="fas fa-map-marker-alt"></i>
+        <span class="footer-label">Location</span>
+      </a>
+    </div>
+    <div class="footer-rights">CYGNUS ESPORTS &copy; 2025 ALL RIGHTS RESERVED</div>
+  </footer>
+  <script src="home.js"></script>
+  <script>
+    // Utility: add ripple effect to element
+    function addRippleEffect(el) {
+      el.addEventListener('click', function(e) {
+        const circle = document.createElement('span');
+        circle.className = 'ripple';
+        const r = el.getBoundingClientRect();
+        circle.style.left = (e.clientX - r.left) + 'px';
+        circle.style.top = (e.clientY - r.top) + 'px';
+        el.appendChild(circle);
+        setTimeout(() => circle.remove(), 600);
+      });
+    }
+    // Fade-in effect for main sections
+    function fadeInSections() {
+      document.querySelectorAll('.fade-in').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), 120 + i * 120);
+      });
+    }
+    // Show/hide front image on desktop
+    function showFrontImageOnDesktop() {
+      var c = document.querySelector('.front-image-container');
+      c && (c.style.display = window.innerWidth >= 1025 ? 'flex' : 'none');
+    }
+    // Menu logic
+    function setupMenu() {
+      const menuBtn = document.getElementById('menuBtn');
+      const sideMenu = document.getElementById('sideMenu');
+      let open = false;
+      menuBtn.onclick = e => {
+        e.stopPropagation();
+        sideMenu.classList.toggle('open');
+        open = sideMenu.classList.contains('open');
+        menuBtn.classList.toggle('active', open);
+      };
+      document.addEventListener('mousedown', e => {
+        if (open && !sideMenu.contains(e.target) && e.target !== menuBtn) {
+          sideMenu.classList.remove('open');
+          menuBtn.classList.remove('active');
+          open = false;
+        }
+      });
+      sideMenu.querySelectorAll('a').forEach(link => {
+        link.onclick = () => {
+          sideMenu.classList.remove('open');
+          menuBtn.classList.remove('active');
+          open = false;
+        };
+      });
+    }
+    // Init all
+    window.addEventListener('DOMContentLoaded', function() {
+      showFrontImageOnDesktop();
+      fadeInSections();
+      setupMenu();
+      window.addEventListener('resize', showFrontImageOnDesktop);
+      document.querySelectorAll('.bottom-nav a, .menu-btn').forEach(addRippleEffect);
+    });
+  </script>
+
+
+  
+</body>
+</html>

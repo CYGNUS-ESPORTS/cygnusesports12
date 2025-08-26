@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats | CYGNUS ESPORTS</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    body {
+      background: #0a0a0a url('web_background.png') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Overlay for readability */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10,10,10,0.72);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .main-content, .side-menu, .header, .bottom-nav {
+      position: relative;
+      z-index: 1;
+    }
+    .header {
+      text-align: center;
+      padding: 32px 0 18px 0;
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #00ffe7;
+      background: #111;
+      box-shadow: 0 2px 12px #00ffe71a;
+    }
+    /* Side menu */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: #181a20;
+      box-shadow: 2px 0 16px #0008;
+      padding-top: 80px;
+      z-index: 100;
+      transform: translateX(-100%);
+      transition: transform 0.3s cubic-bezier(.4,1.2,.4,1);
+    }
+    .side-menu.open {
+      transform: translateX(0);
+    }
+    .side-menu ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .side-menu li {
+      margin: 0;
+      padding: 0;
+    }
+    .side-menu a {
+      display: block;
+      padding: 18px 32px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      border-bottom: 1px solid #222;
+      transition: background 0.2s, color 0.2s;
+    }
+    .side-menu a:hover {
+      background: #00ffe7;
+      color: #181a20;
+    }
+    .menu-btn {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      background: none;
+      border: none;
+      color: #00ffe7;
+      font-size: 2.2rem;
+      cursor: pointer;
+      z-index: 200;
+      transition: color 0.2s;
+    }
+    .menu-btn:hover {
+      color: #fff;
+    }
+    .main-content {
+      flex: 1;
+      padding: 32px 16px 100px 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .player-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin: 32px 0 0 0;
+    }
+    @media (min-width: 700px) {
+      .player-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1025px) {
+      .player-stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .player-card {
+      background: linear-gradient(135deg, #181a20 70%, #00ffe7 120%);
+      border-radius: 18px;
+      box-shadow: 0 4px 24px #00ffe733, 0 2px 12px #000a;
+      padding: 28px 18px 22px 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      border-left: 6px solid #00ffe7;
+      border-right: 2px solid #00ffe7cc;
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .player-card:hover {
+      box-shadow: 0 8px 32px #00ffe799, 0 2px 16px #0006;
+      border-color: #00bfff;
+      transform: translateY(-4px) scale(1.035);
+      background: linear-gradient(135deg, #232b36 60%, #00ffe7 120%);
+    }
+    .player-profile-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #00ffe7cc;
+      box-shadow: 0 2px 12px #00ffe799;
+      margin-bottom: 12px;
+      background: #232b36;
+      display: block;
+    }
+    .player-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #00ffe7;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px #00ffe755;
+      text-align: center;
+    }
+    .player-stats-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+    }
+    .player-stats-list li {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #2226;
+      padding-bottom: 3px;
+    }
+    .player-stats-list li:last-child {
+      border-bottom: none;
+    }
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100vw;
+      background: #181a20;
+      box-shadow: 0 -2px 16px #000a;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0;
+      z-index: 9999;
+      height: 60px;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+    .bottom-nav a {
+      flex: 1;
+      text-align: center;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: 8px 0 0 0;
+      transition: color 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    .bottom-nav a.active, .bottom-nav a:hover {
+      color: #00ffe7;
+    }
+    .bottom-nav .icon {
+      font-size: 1.4em;
+      margin-bottom: 2px;
+    }
+    @media (min-width: 1025px) {
+      .bottom-nav { display: none !important; }
+    }
+    @media (max-width: 700px) {
+      .header { font-size: 1.4rem; padding: 22px 0 10px 0; }
+      .main-content { padding: 18px 6px 80px 6px; }
+      .side-menu { width: 170px; padding-top: 60px; }
+      .side-menu a { font-size: 1rem; padding: 14px 18px; }
+      .menu-btn { font-size: 1.6rem; top: 14px; left: 14px; }
+      .bottom-nav { height: 54px; }
+      .bottom-nav .icon { font-size: 1.1em; }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  <nav class="side-menu" id="sideMenu" aria-label="Side menu">
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="schedule_andorid.html">SCHEDULE</a></li>
+    <li><a href="news.html">NEWS</a></li>
+      <li><a href="tournament.html">TOURNAMENT</a></li>
+      <li><a href="stats.html">STATS</a></li>
+      <li><a href="about_us.html">ABOUT US</a></li>
+  <li><a href="privacy_policy.html">PRIVACY POLICY</a></li>
+    </ul>
+  </nav>
+  <header class="header">CYGNUS ESPORTS</header>
+  <main class="main-content">
+    <h2>Player Stats</h2>
+    <div class="player-stats-grid">
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">NovaX</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>120</span></li>
+          <li><span>Win</span><span>8</span></li>
+          <li><span>Lose</span><span>2</span></li>
+          <li><span>Headshot Rate</span><span>42%</span></li>
+          <li><span>Damage</span><span>15,200</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Blaze</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>98</span></li>
+          <li><span>Win</span><span>6</span></li>
+          <li><span>Lose</span><span>4</span></li>
+          <li><span>Headshot Rate</span><span>38%</span></li>
+          <li><span>Damage</span><span>12,800</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Shadow</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>110</span></li>
+          <li><span>Win</span><span>7</span></li>
+          <li><span>Lose</span><span>3</span></li>
+          <li><span>Headshot Rate</span><span>44%</span></li>
+          <li><span>Damage</span><span>13,900</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Venom</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>105</span></li>
+          <li><span>Win</span><span>5</span></li>
+          <li><span>Lose</span><span>5</span></li>
+          <li><span>Headshot Rate</span><span>36%</span></li>
+          <li><span>Damage</span><span>12,100</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Falcon</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>130</span></li>
+          <li><span>Win</span><span>9</span></li>
+          <li><span>Lose</span><span>1</span></li>
+          <li><span>Headshot Rate</span><span>49%</span></li>
+          <li><span>Damage</span><span>16,500</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Rogue</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>92</span></li>
+          <li><span>Win</span><span>4</span></li>
+          <li><span>Lose</span><span>6</span></li>
+          <li><span>Headshot Rate</span><span>33%</span></li>
+          <li><span>Damage</span><span>10,900</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Phoenix</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>115</span></li>
+          <li><span>Win</span><span>7</span></li>
+          <li><span>Lose</span><span>3</span></li>
+          <li><span>Headshot Rate</span><span>41%</span></li>
+          <li><span>Damage</span><span>14,300</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Viper</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>101</span></li>
+          <li><span>Win</span><span>6</span></li>
+          <li><span>Lose</span><span>4</span></li>
+          <li><span>Headshot Rate</span><span>39%</span></li>
+          <li><span>Damage</span><span>12,600</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Ace</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>125</span></li>
+          <li><span>Win</span><span>8</span></li>
+          <li><span>Lose</span><span>2</span></li>
+          <li><span>Headshot Rate</span><span>47%</span></li>
+          <li><span>Damage</span><span>15,800</span></li>
+        </ul>
+      </div>
+      <div class="player-card">
+        <img class="player-profile-img" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Unknown Profile">
+        <div class="player-name">Storm</div>
+        <ul class="player-stats-list">
+          <li><span>Kills</span><span>108</span></li>
+          <li><span>Win</span><span>5</span></li>
+          <li><span>Lose</span><span>5</span></li>
+          <li><span>Headshot Rate</span><span>35%</span></li>
+          <li><span>Damage</span><span>11,700</span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <a href="index.html"><span class="icon">&#8962;</span>HOME</a>
+    <a href="schedule_andorid.html"><span class="icon">&#128197;</span>SCHEDULE</a>
+    <a href="news.html"><span class="icon">&#128240;</span>NEWS</a>
+    <a href="#registration"><span class="icon">&#9997;&#65039;</span>REGISTER</a>
+    <a href="points_table.html"><span class="icon">&#127942;</span>STANDS</a>
+  </nav>
+  <script src="home.js"></script>
+  <script>
+    // Side menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const sideMenu = document.getElementById('sideMenu');
+    menuBtn.addEventListener('click', () => {
+      sideMenu.classList.toggle('open');
+    });
+    // Close menu on click outside
+    document.addEventListener('click', (e) => {
+      if (!sideMenu.contains(e.target) && e.target !== menuBtn) {
+        sideMenu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>About — TEAM CYGNUS ESPORTS STUDIO</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			--bg:#000000;
+			--card-bg: rgba(255,255,255,0.03);
+			--muted: rgba(255,255,255,0.72);
+			--accent: #00d1ff;
+			--glass-border: rgba(255,255,255,0.06);
+			--shadow-dark: rgba(0,0,0,0.7);
+		}
+		*{box-sizing:border-box}
+		html,body{height:100%}
+		body{
+			cursor: pointer;
+			margin:0;
+			background:var(--bg);
+			color:#fff;
+			font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+			-webkit-font-smoothing:antialiased;
+			-moz-osx-font-smoothing:grayscale;
+			line-height:1.45;
+			padding:48px 20px;
+		}
+
+		.page {
+			max-width:1100px;
+			margin:0 auto;
+		}
+
+		header.site-header{
+			text-align:center;
+			margin-bottom:36px;
+		}
+		.tag{
+			display:inline-block;
+			color:var(--muted);
+			font-weight:700;
+			font-size:12px;
+			letter-spacing:1px;
+			padding:6px 14px;
+			border-radius:999px;
+			border:1px solid var(--glass-border);
+			background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+		}
+		h1{
+			margin:16px 0 6px;
+			font-size:34px;
+			letter-spacing:0.4px;
+			color:#fff;
+		}
+		p.lead{
+			margin:0;
+			color:var(--muted);
+			max-width:820px;
+			margin-left:auto;
+			margin-right:auto;
+			font-size:15px;
+		}
+
+		/* Team list */
+
+			.team {
+				margin-top:36px;
+				display:grid;
+				grid-template-columns:repeat(auto-fit, minmax(270px, 1fr));
+				gap:32px;
+			}
+
+			.member {
+				display:flex;
+				flex-direction:column;
+				align-items:center;
+				background:var(--card-bg);
+				border:1px solid var(--glass-border);
+				padding:24px 18px 20px 18px;
+				border-radius:16px;
+				transition:transform .28s cubic-bezier(.2,.9,.23,1), box-shadow .28s;
+				box-shadow: 0 6px 22px var(--shadow-dark);
+				overflow:hidden;
+				outline: none;
+				min-width:0;
+			}
+
+			.member:focus-within,
+			.member:hover{
+				transform:translateY(-8px) scale(1.03);
+				box-shadow: 0 20px 48px rgba(0,0,0,0.85);
+			}
+
+			.member-image{
+				width:120px;
+				height:120px;
+				border-radius:50%;
+				overflow:hidden;
+				position:relative;
+				border:2px solid var(--accent);
+				box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+				background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+				margin-bottom:18px;
+				flex-shrink:0;
+			}
+
+			.member-image img{
+				width:100%;
+				height:100%;
+				object-fit:cover;
+				display:block;
+				transition:transform .6s cubic-bezier(.2,.9,.23,1);
+			}
+
+			.member:hover .member-image img,
+			.member:focus-within .member-image img{
+				transform:scale(1.08);
+			}
+
+			.member-info{
+				width:100%;
+				text-align:center;
+			}
+
+			.member-meta{
+				display:flex;
+				flex-direction:column;
+				gap:4px;
+				align-items:center;
+				margin-bottom:8px;
+				flex-wrap:wrap;
+			}
+
+			.member-name{
+				font-size:18px;
+				font-weight:700;
+				color:#fff;
+			}
+
+			.member-role{
+				font-size:13px;
+				color:var(--accent);
+				font-weight:700;
+				letter-spacing:0.6px;
+				background:transparent;
+			}
+
+			.member-bio{
+				margin:0;
+				color:var(--muted);
+				font-size:14px;
+			}
+
+			@media (max-width:600px){
+				.team{
+					grid-template-columns:1fr;
+				}
+				.member{
+					padding:18px 8px 16px 8px;
+				}
+				.member-image{
+					width:90px;
+					height:90px;
+				}
+			}
+
+		/* Small polish */
+		.separator{
+			height:1px;
+			background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+			margin:30px 0;
+			border-radius:1px;
+		}
+
+		/* Improve focus visibility for keyboard users */
+		a, button {
+			outline: none;
+		}
+		.focus-ring:focus {
+			box-shadow: 0 0 0 3px rgba(0,209,255,0.12), 0 10px 30px rgba(0,0,0,0.6);
+			border-radius:8px;
+		}
+
+		footer small{ color:var(--muted) }
+	</style>
+</head>
+<body>
+	<div class="page">
+		<header class="site-header" role="banner">
+			<div class="tag">TEAM CYGNUS ESPORTS STUDIO</div>
+			<h1>About Us</h1>
+			<p class="lead">We are a competitive esports organization focused on performance, teamwork and community growth. Meet the core roster and staff who drive Team Cygnus forward.</p>
+		</header>
+
+		<section class="team" aria-label="Team members">
+			<!-- Member 1 -->
+			<article class="member" tabindex="0" aria-labelledby="m1-name">
+				<div class="member-inner">
+					<div class="member-image" aria-hidden="true">
+						<img src="prasad.jpeg" alt="PRASAD SHINGADE">
+					</div>
+					<div class="member-info">
+						<div class="member-meta">
+							<div id="m1-name" class="member-name">PRASAD SHINGADE</div>
+							<div class="member-role">WEBSITE DEVELOPER , DESIGNER AND STRATEGIST</div>
+						</div>
+						<p class="member-bio">Prasad is responsible for developing and maintaining the team's website. With a good background in web development, he ensures that the online presence of Team Cygnus is top-notch.</p>
+					</div>
+				</div>
+			</article>
+
+			<!-- Member 2 -->
+			<article class="member" tabindex="0" aria-labelledby="m2-name">
+				<div class="member-inner">
+					<div class="member-image" aria-hidden="true">
+						<img src="unknown pfp.jpg" alt="PARTH SHINDE">
+					</div>
+					<div class="member-info">
+						<div class="member-meta">
+							<div id="m2-name" class="member-name">PARTH SHINDE</div>
+							<div class="member-role">PHOTO EDITOR AND WEB DATA MANAGER</div>
+						</div>
+						<p class="member-bio">Parth is responsible for managing the team's visual content and web data. His skills in photo editing and data organization ensure that Team Cygnus maintains a professional online presence.</p>
+					</div>
+				</div>
+			</article>
+
+			<!-- Member 3 -->
+			<article class="member" tabindex="0" aria-labelledby="m3-name">
+				<div class="member-inner">
+					<div class="member-image" aria-hidden="true">
+						<img src="unknown pfp.jpg" alt="AVI SHINDE">
+					</div>
+					<div class="member-info">
+						<div class="member-meta">
+							<div id="m3-name" class="member-name">AVI SHINDE</div>
+							<div class="member-role">IN GAME MODERATOR AND GAME HANDLER FOR ESPORTS HOSTING</div>
+						</div>
+						<p class="member-bio">Avi is responsible for moderating in-game activities and managing the technical aspects of esports hosting. His expertise ensures smooth gameplay and a fair competitive environment.</p>
+					</div>
+				</div>
+			</article>
+
+			<!-- Member 4 -->
+			<article class="member" tabindex="0" aria-labelledby="m4-name">
+				<div class="member-inner">
+					<div class="member-image" aria-hidden="true">
+						<img src="unknown pfp.jpg" alt="ADARSH PANDEY">
+					</div>
+					<div class="member-info">
+						<div class="member-meta">
+							<div id="m4-name" class="member-name">ADARSH PANDEY</div>
+							<div class="member-role">VIDEO EDITING</div>
+						</div>
+						<p class="member-bio">Adarsh is responsible for creating and editing video content for Team Cygnus. His skills in video production help showcase the team's highlights and achievements.</p>
+					</div>
+				</div>
+			</article>
+
+			<!-- Member 5 -->
+			<article class="member" tabindex="0" aria-labelledby="m5-name">
+				<div class="member-inner">
+					<div class="member-image" aria-hidden="true">
+						<img src="unknown pfp.jpg" alt="GAURAV TIJORE">
+					</div>
+					<div class="member-info">
+						<div class="member-meta">
+							<div id="m5-name" class="member-name">GAURAV TIJORE</div>
+							<div class="member-role">SOCIAL MEDIA HANDLER AND SALESMAN</div>
+						</div>
+						<p class="member-bio">Gaurav is responsible for managing the team's social media presence and sales efforts. His skills in marketing and communication help promote Team Cygnus effectively.</p>
+					</div>
+				</div>
+			</article>
+
+		</section>
+
+		<div class="separator" role="separator" aria-hidden="true"></div>
+
+		<footer style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0;">
+			© <span id="year"></span> TEAM CYGNUS ESPORTS STUDIO — All rights reserved.
+		</footer>
+	</div>
+
+	 <button onclick="window.history.back()" aria-label="Go back" style="position:fixed;top:18px;left:18px;z-index:1000;background:#181a20;border:2px solid #00ffe7;color:#00ffe7;font-size:1.3rem;padding:7px 18px 7px 14px;border-radius:999px;box-shadow:0 2px 12px #00ffe71a;cursor:pointer;transition:background 0.2s, color 0.2s;display:flex;align-items:center;gap:7px;">
+      <span style="font-size:1.3em;line-height:1;">&#8592;</span> Back
+    </button>
+
+	<script>
+		// keep footer year current
+		document.getElementById('year').textContent = new Date().getFullYear();
+	</script>
+</body>
+</html>

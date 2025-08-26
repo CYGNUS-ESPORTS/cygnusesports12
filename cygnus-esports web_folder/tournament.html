@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Tournament | CYGNUS ESPORTS</title>
+	<link rel="stylesheet" href="home.css">
+	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<style>
+		html, body {
+			height: 100%;
+			margin: 0;
+			padding: 0;
+			overflow-x: hidden;
+		}
+			body {
+				background: #0a0a0a url('web_background.png') no-repeat center center fixed;
+				background-size: cover;
+				color: #fff;
+				font-family: Verdana, Geneva, Tahoma, sans-serif;
+				margin: 0;
+				min-height: 100vh;
+				box-sizing: border-box;
+				padding-bottom: 60px;
+				display: flex;
+				flex-direction: column;
+			}
+			/* Overlay for readability */
+			body::before {
+				content: "";
+				position: fixed;
+				top: 0; left: 0; right: 0; bottom: 0;
+				background: rgba(10,10,10,0.72);
+				z-index: 0;
+				pointer-events: none;
+			}
+			.tournament-main-content, .side-menu, .header, .bottom-nav {
+				position: relative;
+				z-index: 1;
+			}
+		.header {
+			text-align: center;
+			padding: 32px 0 18px 0;
+			font-size: 2.5rem;
+			font-weight: 800;
+			letter-spacing: 2px;
+			color: #00ffe7;
+			background: #111;
+			font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif !important;
+			box-shadow: 0 2px 12px #00ffe71a;
+		}
+		.side-menu {
+			position: fixed;
+			top: 0;
+			left: 0;
+			height: 100%;
+			width: 220px;
+			background: #181a20;
+			box-shadow: 2px 0 16px #0008;
+			padding-top: 80px;
+			z-index: 100;
+			transform: translateX(-100%);
+			transition: transform 0.3s cubic-bezier(.4,1.2,.4,1);
+		}
+		.side-menu.open {
+			transform: translateX(0);
+		}
+		.side-menu ul {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+		}
+		.side-menu li {
+			margin: 0;
+			padding: 0;
+		}
+		.side-menu a {
+			display: block;
+			padding: 18px 32px;
+			color: #fff;
+			text-decoration: none;
+			font-size: 1.1rem;
+			border-bottom: 1px solid #222;
+			transition: background 0.2s, color 0.2s;
+		}
+		.side-menu a:hover {
+			background: #00ffe7;
+			color: #181a20;
+		}
+		.menu-btn {
+			position: absolute;
+			top: 24px;
+			left: 24px;
+			background: none;
+			border: none;
+			color: #00ffe7;
+			font-size: 2.2rem;
+			cursor: pointer;
+			z-index: 200;
+			transition: color 0.2s;
+		}
+		.menu-btn:hover {
+			color: #fff;
+		}
+		@media (max-width: 700px) {
+			.header { font-size: 1.4rem; padding: 22px 0 10px 0; }
+			.side-menu { width: 170px; padding-top: 60px; }
+			.side-menu a { font-size: 1rem; padding: 14px 18px; }
+			.menu-btn { font-size: 1.6rem; top: 14px; left: 14px; }
+		}
+		/* Bottom nav */
+		.bottom-nav {
+			position: fixed;
+			left: 0;
+			bottom: 0;
+			width: 100vw;
+			background: #181a20;
+			box-shadow: 0 -2px 16px #000a;
+			display: flex;
+			justify-content: space-around;
+			align-items: center;
+			padding: 0;
+			z-index: 99999;
+			height: 60px;
+			pointer-events: auto;
+			touch-action: manipulation;
+			visibility: visible;
+			opacity: 1;
+		}
+		.bottom-nav a {
+			flex: 1;
+			text-align: center;
+			color: #fff;
+			text-decoration: none;
+			font-size: 1.1rem;
+			padding: 8px 0 0 0;
+			transition: color 0.2s;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+		}
+		.bottom-nav a.active, .bottom-nav a:hover {
+			color: #00ffe7;
+		}
+		.bottom-nav .icon {
+			font-size: 1.4em;
+			margin-bottom: 2px;
+		}
+		@media (min-width: 1025px) {
+			.bottom-nav { display: none !important; }
+		}
+		@media (max-width: 700px) {
+			.bottom-nav { height: 54px; }
+			.bottom-nav .icon { font-size: 1.1em; }
+		}
+	</style>
+</head>
+<body>
+	<button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+	<nav class="side-menu" id="sideMenu" aria-label="Side menu">
+		<ul>
+			<li><a href="index.html">HOME</a></li>
+			<li><a href="schedule_andorid.html">SCHEDULE</a></li>
+			<li><a href="news.html">NEWS</a></li>
+			<li><a href="tournament.html">TOURNAMENT</a></li>
+			<li><a href="stats.html">STATS</a></li>
+			<li><a href="points_table.html">STANDS</a></li>
+			<li><a href="registartion.html">REGISTER</a></li>
+			<li><a href="about_us.html">ABOUT US</a></li>
+			<li><a href="privacy_policy.html">PRIVACY POLICY</a></li>
+		</ul>
+	</nav>
+	<header class="header">CYGNUS ESPORTS</header>
+		<main class="tournament-main-content">
+			<h2 class="tournament-title">Upcoming Esports Tournaments</h2>
+			<div class="tournament-cards-grid">
+				<div class="tournament-card ff-card">
+	<img src="ff.jpg" alt="Free Fire Esports" class="tournament-img">
+					<div class="tournament-card-content">
+						<div class="tournament-name">Free Fire Esports Tournament</div>
+						<div class="tournament-date">Date: 2025-09-10</div>
+						<div class="tournament-status upcoming">Status: Upcoming</div>
+					</div>
+				</div>
+				<div class="tournament-card bgmi-card">
+	<img src="bgmi.webp" alt="BGMI Esports" class="tournament-img">
+					<div class="tournament-card-content">
+						<div class="tournament-name">BGMI Esports Tournament</div>
+						<div class="tournament-date">Date: 2025-10-05</div>
+						<div class="tournament-status upcoming">Status: Upcoming</div>
+					</div>
+				</div>
+			</div>
+		</main>
+</style>
+<style>
+	.tournament-main-content {
+		max-width: 1200px;
+		margin: 36px auto 0 auto;
+		padding: 0 12px 80px 12px;
+		text-align: center;
+		position: relative;
+		z-index: 1;
+	}
+	.tournament-title {
+		color: #00ffe7;
+		font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+		font-size: 2rem;
+		margin-bottom: 32px;
+		letter-spacing: 1px;
+		text-shadow: 0 2px 12px #00ffe755;
+	}
+	.tournament-cards-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 32px;
+		justify-items: center;
+	}
+	@media (min-width: 700px) {
+		.tournament-cards-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+	.tournament-card {
+		background: linear-gradient(135deg, #181a20 70%, #00ffe7 120%);
+		border-radius: 18px;
+		box-shadow: 0 4px 24px #00ffe733, 0 2px 12px #000a;
+		padding: 0 0 18px 0;
+		color: #fff;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+		border-left: 6px solid #00ffe7;
+		border-right: 2px solid #00ffe7cc;
+		transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+		position: relative;
+		overflow: hidden;
+		max-width: 420px;
+		width: 100%;
+	}
+	.tournament-card:hover {
+		box-shadow: 0 8px 32px #00ffe799, 0 2px 16px #0006;
+		border-color: #00bfff;
+		transform: translateY(-4px) scale(1.035);
+		background: linear-gradient(135deg, #232b36 60%, #00ffe7 120%);
+	}
+	.tournament-img {
+		width: 100%;
+		height: 180px;
+		object-fit: cover;
+		border-radius: 18px 18px 0 0;
+		box-shadow: 0 2px 12px #00ffe799;
+		margin-bottom: 0;
+		background: #232b36;
+		display: block;
+	}
+	.tournament-card-content {
+		padding: 18px 18px 0 18px;
+		width: 100%;
+		box-sizing: border-box;
+		text-align: left;
+	}
+	.tournament-name {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: #00ffe7;
+		margin-bottom: 10px;
+		letter-spacing: 1px;
+		text-shadow: 0 2px 8px #00ffe755;
+	}
+	.tournament-date {
+		font-size: 1.08rem;
+		margin-bottom: 8px;
+		color: #fff;
+		font-family: Verdana, Geneva, Tahoma, sans-serif;
+	}
+	.tournament-status.upcoming {
+		font-size: 1.08rem;
+		color: #181a20;
+		background: #00ffe7;
+		border-radius: 8px;
+		padding: 4px 14px;
+		font-weight: 700;
+		display: inline-block;
+		box-shadow: 0 2px 8px #00ffe755;
+		font-family: Verdana, Geneva, Tahoma, sans-serif;
+	}
+</style>
+	<nav class="bottom-nav" aria-label="Bottom navigation">
+		<a href="index.html"><span class="icon">&#8962;</span>Home</a>
+		<a href="schedule_andorid.html"><span class="icon">&#128197;</span>Schedule</a>
+		<a href="news.html"><span class="icon">&#128240;</span>News</a>
+		<a href="registartion.html"><span class="icon">&#9997;&#65039;</span>Register</a>
+		<a href="points_table.html"><span class="icon">&#127942;</span>Stands</a>
+	</nav>
+	<script src="home.js"></script>
+	<script>
+		// Side menu toggle
+		const menuBtn = document.getElementById('menuBtn');
+		const sideMenu = document.getElementById('sideMenu');
+		menuBtn.addEventListener('click', () => {
+			sideMenu.classList.toggle('open');
+		});
+		// Close menu on click outside
+		document.addEventListener('click', (e) => {
+			if (!sideMenu.contains(e.target) && e.target !== menuBtn) {
+				sideMenu.classList.remove('open');
+			}
+		});
+	</script>
+</body>
+</html>

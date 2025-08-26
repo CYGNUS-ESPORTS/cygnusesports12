@@ -1,0 +1,284 @@
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYGNUS ESPORTS | Points Table</title>
+  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    html {
+      cursor: pointer;
+      font-size: 16px;
+    }
+    body {
+      background: #0a0a0a;
+      color: #fff;
+      font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+      /* Side menu */
+    }
+      .side-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 220px;
+        background: #181a20;
+        box-shadow: 2px 0 16px #0008;
+        padding-top: 80px;
+        z-index: 100;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(.4,1.2,.4,1);
+      }
+      .side-menu.open {
+        transform: translateX(0);
+      }
+      .side-menu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .side-menu li {
+        margin: 0;
+        padding: 0;
+      }
+      .side-menu a {
+        display: block;
+        padding: 18px 32px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        border-bottom: 1px solid #222;
+        transition: background 0.2s, color 0.2s;
+      }
+      .side-menu a:hover {
+        background: #00ffe7;
+        color: #181a20;
+      }
+      .menu-btn {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+        background: none;
+        border: none;
+        color: #00ffe7;
+        font-size: 2.2rem;
+        cursor: pointer;
+        z-index: 200;
+        transition: color 0.2s;
+      }
+      .menu-btn:hover {
+        color: #fff;
+      }
+      .main-content {
+        flex: 1;
+        padding: 32px 16px 100px 16px; /* Increased bottom padding to prevent overlap with nav */
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      /* Bottom nav */
+      .bottom-nav {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100vw;
+        background: #181a20;
+        box-shadow: 0 -2px 16px #000a;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 0;
+        z-index: 9999;
+        height: 60px;
+        pointer-events: auto;
+        touch-action: manipulation;
+      }
+      .bottom-nav a {
+        flex: 1;
+        text-align: center;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.1rem;
+        padding: 8px 0 0 0;
+        transition: color 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+      }
+      .bottom-nav a.active, .bottom-nav a:hover {
+        color: #00ffe7;
+      }
+      .bottom-nav .icon {
+        font-size: 1.4em;
+        margin-bottom: 2px;
+      }
+      @media (max-width: 900px) {
+        html { font-size: 15px; }
+      }
+      @media (max-width: 700px) {
+        html { font-size: 12px; }
+        .header { font-size: 1.1rem; padding: 12px 0 6px 0; }
+        .main-content { padding: 6px 1vw 60px 1vw; }
+        .side-menu { width: 70vw; min-width: 110px; max-width: 95vw; padding-top: 40px; }
+        .side-menu a { font-size: 0.92rem; padding: 10px 6vw; }
+        .menu-btn { font-size: 1.2rem; top: 8px; left: 8px; }
+        .bottom-nav { height: 42px; font-size: 0.85rem; }
+        .bottom-nav .icon { font-size: 0.9em; }
+        .table-container { padding: 2px 0 6px 0; border-radius: 4px; max-width: 100vw; overflow-x: visible; }
+        table { min-width: unset; font-size: 0.85rem; table-layout: fixed; }
+        th, td { padding: 3px 1px; font-size: 0.82rem; }
+        th.icon, td.icon { width: 18px; font-size: 1em; }
+        th, td { word-break: break-word; }
+        h1, h2 { font-size: 1rem; }
+      }
+      @media (max-width: 500px) {
+        html { font-size: 10px; }
+        .header { font-size: 0.95rem; }
+        .main-content { padding: 2px 0.5vw 40px 0.5vw; }
+        .side-menu { width: 95vw; min-width: 70px; padding-top: 24px; }
+        .side-menu a { font-size: 0.85rem; padding: 7px 3vw; }
+        .bottom-nav { height: 36px; font-size: 0.7rem; }
+        .bottom-nav .icon { font-size: 0.7em; }
+        .table-container { padding: 1px 0 4px 0; }
+        table { font-size: 0.7rem; }
+        th, td { padding: 2px 1px; font-size: 0.7rem; }
+        th.icon, td.icon { width: 14px; font-size: 0.8em; }
+      }
+    .bottom-nav a.active, .bottom-nav a:hover {
+      color: #00ffe7;
+    }
+    .bottom-nav .icon {
+      font-size: 1.4em;
+      margin-bottom: 2px;
+    }
+    /* Responsive for Android/mobile */
+    @media (max-width: 700px) {
+      .header { font-size: 1.2rem; padding: 16px 0 8px 0; }
+      .main-content { padding: 10px 2vw 70px 2vw; }
+      .side-menu { width: 70vw; min-width: 140px; max-width: 90vw; padding-top: 50px; }
+      .side-menu a { font-size: 0.98rem; padding: 12px 10vw; }
+      .menu-btn { font-size: 1.4rem; top: 10px; left: 10px; }
+      .bottom-nav { height: 48px; font-size: 0.95rem; }
+      .bottom-nav .icon { font-size: 1em; }
+      .table-container { padding: 4px 0 12px 0; border-radius: 6px; max-width: 100vw; overflow-x: auto; }
+      table { min-width: 540px; font-size: 0.95rem; }
+      th, td { padding: 7px 2px; font-size: 0.92rem; }
+      h1, h2 { font-size: 1.1rem; }
+    }
+    @media (max-width: 420px) {
+      .header { font-size: 1rem; }
+      .main-content { padding: 4px 1vw 60px 1vw; }
+      .side-menu { width: 90vw; min-width: 90px; padding-top: 36px; }
+      .side-menu a { font-size: 0.92rem; padding: 10px 6vw; }
+      .bottom-nav { height: 42px; font-size: 0.85rem; }
+      .bottom-nav .icon { font-size: 0.9em; }
+      .table-container { padding: 2px 0 8px 0; }
+      table { min-width: 420px; font-size: 0.9rem; }
+      th, td { padding: 5px 1px; font-size: 0.88rem; }
+    }
+    /* Table styles (copied from previous) */
+    .table-container { width: 100%; max-width: 900px; background: rgba(20,20,20,0.98); border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.7); padding: 24px 12px 32px 12px; margin-bottom: 40px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif; background: transparent; }
+    th, td { text-align: center; border-bottom: 1px solid #222; color: #fff; }
+    th { color: white; font-size: 1.1rem; font-weight: 700; letter-spacing: 1.5px; background: #181a20; border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom: 2px solid #00ffe7; position: relative; box-shadow: 0 2px 8px #00ffe71a; }
+    th.icon { width: 36px; font-size: 1.2rem; }
+    tr { box-shadow: 0 2px 12px 0 rgba(0,255,231,0.04); transition: box-shadow 0.2s, background 0.2s; }
+    tr:hover { background: rgba(0,255,231,0.10); box-shadow: 0 6px 24px 0 #00ffe733; }
+    td { color: #fff; font-weight: 500; position: relative; }
+    td.icon { font-size: 1.2rem; color: white; }
+    tr.top-1 td { background: linear-gradient(90deg, #ffd70033 0%, #fffbe633 100%); color: #ffd700; font-weight: 700; box-shadow: 0 0 16px 0 #ffd70055; }
+    tr.top-2 td { background: linear-gradient(90deg, #c0c0c033 0%, #f8f8f833 100%); color: #c0c0c0; font-weight: 700; box-shadow: 0 0 12px 0 #c0c0c055; }
+    tr.top-3 td { background: linear-gradient(90deg, #cd7f3233 0%, #fff3e033 100%); color: #cd7f32; font-weight: 700; box-shadow: 0 0 10px 0 #cd7f3255; }
+    tr.eliminated td { background: linear-gradient(90deg, #ff003333 0%, #ffb3b333 100%); color: #ff0033; font-weight: 700; box-shadow: 0 0 10px 0 #ff003355; text-shadow: 0 1px 6px #ff003355; }
+    .trophy { color: #ffd700; font-size:1.3em; vertical-align:middle; }
+    .silver { color: #c0c0c0; font-size:1.2em; vertical-align:middle; }
+    .bronze { color: #cd7f32; font-size:1.2em; vertical-align:middle; }
+    .eliminate { color: #ff0033; font-size:1.2em; vertical-align:middle; }
+      .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 32px 0 18px 0;
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #00ffe7;
+        background: #111;
+        box-shadow: 0 2px 12px #00ffe71a;
+      }
+  </style>
+</head>
+
+<body>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+  <nav class="side-menu" id="sideMenu" aria-label="Side menu">
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="schedule_andorid.html">SCHEDULE</a></li>
+  <li><a href="news.html">NEWS</a></li>
+      <li><a href="points_table.html">STANDS</a></li>
+  <li><a href="registartion.html">REGISTER</a></li>
+  <li><a href="about_us.html">ABOUT US</a></li>
+  <li><a href="privacy_policy.html">PRIVACY POLICY</a></li>
+    </ul>
+  </nav>
+  <header class="header">CYGNUS ESPORTS</header>
+  <main class="main-content">
+    <h2>Solo Tournament Points Table</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th class="icon" title="Number">#</th>
+            <th>Name <span style="font-size:1.1em;vertical-align:middle;">&#8205;</span></th>
+            <th>ID <span style="font-size:1.1em;vertical-align:middle;">&#128273;</span></th>
+            <th>WIN <span style="font-size:1.1em;vertical-align:middle;">&#x1F3C6;</span></th>
+            <th>LOSE <span style="font-size:1.1em;vertical-align:middle;">&#10060;</span></th>
+            <th>RD <span style="font-size:1.1em;vertical-align:middle;">&#128200;</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="top-1"><td class="icon"><span class="trophy">&#x1F3C6;</span></td><td>PlayerOne</td><td>CYG001</td><td>5</td><td>2</td><td>+18</td></tr>
+          <tr class="top-2"><td class="icon"><span class="silver">&#x1F948;</span></td><td>ShadowX</td><td>CYG002</td><td>4</td><td>3</td><td>+10</td></tr>
+          <tr class="top-3"><td class="icon"><span class="bronze">&#x1F949;</span></td><td>NovaStar</td><td>CYG003</td><td>6</td><td>1</td><td>+22</td></tr>
+          <tr><td class="icon">4</td><td>Blaze</td><td>CYG004</td><td>3</td><td>4</td><td>+5</td></tr>
+          <tr><td class="icon">5</td><td>Pulse</td><td>CYG005</td><td>2</td><td>5</td><td>-3</td></tr>
+          <tr><td class="icon">6</td><td>Flux</td><td>CYG006</td><td>4</td><td>3</td><td>+8</td></tr>
+          <tr><td class="icon">7</td><td>Raze</td><td>CYG007</td><td>3</td><td>4</td><td>+2</td></tr>
+          <tr><td class="icon">8</td><td>Viper</td><td>CYG008</td><td>5</td><td>2</td><td>+15</td></tr>
+          <tr><td class="icon">9</td><td>Phantom</td><td>CYG009</td><td>2</td><td>5</td><td>-7</td></tr>
+          <tr><td class="icon">10</td><td>Ghost</td><td>CYG010</td><td>1</td><td>6</td><td>-12</td></tr>
+          <tr><td class="icon">11</td><td>Storm</td><td>CYG011</td><td>3</td><td>4</td><td>+1</td></tr>
+          <tr><td class="icon">12</td><td>Falcon</td><td>CYG012</td><td>4</td><td>3</td><td>+6</td></tr>
+          <tr><td class="icon">13</td><td>Venom</td><td>CYG013</td><td>2</td><td>5</td><td>-5</td></tr>
+          <tr><td class="icon">14</td><td>Reaper</td><td>CYG014</td><td>3</td><td>4</td><td>+3</td></tr>
+          <tr class="eliminated"><td class="icon"><span class="eliminate">&#x1F5D1;</span></td><td>Zero</td><td>CYG015</td><td>1</td><td>6</td><td>-15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+  <a href="index.html"><span class="icon">&#8962;</span>Home</a>
+  <a href="schedule_andorid.html"><span class="icon">&#128197;</span>Schedule</a>
+  <a href="news.html"><span class="icon">&#128240;</span>News</a>
+  <a href="registartion.html"><span class="icon">&#9997;&#65039;</span>Register</a>
+  <a href="points_table.html" class="active"><span class="icon">&#127942;</span>Stands</a>
+  </nav>
+  <script src="home.js"></script>
+  <script>
+    // Side menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const sideMenu = document.getElementById('sideMenu');
+    menuBtn.addEventListener('click', () => {
+      sideMenu.classList.toggle('open');
+    });
+    // Close menu on click outside
+    document.addEventListener('click', (e) => {
+      if (!sideMenu.contains(e.target) && e.target !== menuBtn) {
+        sideMenu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
